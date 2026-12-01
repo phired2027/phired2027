@@ -20,7 +20,7 @@ Event website, served at https://phired.se via GitHub Pages.
 ## Quick edits
 
 - **Event date / countdown:** top of `js/site.js` (`EVENT.start`, `EVENT.end`). The date, time and venue in the hero, FAQ and footer are plain text in the HTML files.
-- **Registration:** paste the KTH registration form link into `REGISTRATION_URL` at the top of `js/site.js`. Until then the Register buttons say "Registration opens soon".
+- **Registration:** the KTH registration form link is in `REGISTRATION_URL` at the top of `js/site.js`. Set it to `""` and the Register buttons say "Registration opens soon" instead.
 - **Workshops calendar:** the `WORKSHOPS` list at the top of `js/site.js`. Each has a date, time, place, title, text and a `signup` link. The workshops are commented out until they're confirmed: remove the `//` in front of each entry (and set the real dates) to publish them. With no workshops, the calendar shows the fair's month and a "will be published" note.
 - **Organising committee:** the "Organising committee" section at the end of `index.html` (front page only). The order is shuffled on every page load.
 - **Photos:** `images/photos/2026/`. Landscape, about 1600px wide, under 400 KB each. `images/brand/og.jpg` (1200x630) is the link preview image.
@@ -38,18 +38,19 @@ Search the files for `TODO` to find placeholders that still need real content.
 
 ## Connecting the reminder sign-up to a Google Form
 
-People who register through the KTH form are already on your reminder list: export the emails from the KTH form's responses. The small "Get a reminder" form on the front page is for people who aren't ready to register yet. It sends emails into a Google Form, and the answers land in a Google Sheet you can use for reminders and the feedback-form email.
+The KTH registration form collects emails, but its consent only covers the registration, not reminders. The reminder list is the small "Want a reminder?" form on the front page: it sends emails into a Google Form, and the answers land in a Google Sheet you can use for the reminder and the feedback-form email. Until it's connected, the form says "Sign-up isn't open yet" and nothing is sent.
 
-1. Create a Google Form with two **Short answer** questions: `Email` and `Role`.
+It is connected to the Google Form "Phired 2027 email reminder". To connect a different form:
+
+1. Create a Google Form with one **Short answer** question: `Email`.
    (Turn off "Collect email addresses" in the form settings; the site sends the email as an ordinary answer.)
-2. In the form, open the ⋮ menu → **Get pre-filled link**. Type `test@test.se` and `test`, then click **Get link** and copy it.
+2. In the form, open the ⋮ menu → **Get pre-filled link**. Type `test@test.se`, then click **Get link** and copy it.
 3. The link looks like
-   `https://docs.google.com/forms/d/e/1FAIpQL.../viewform?usp=pp_url&entry.123456789=test@test.se&entry.987654321=test`
+   `https://docs.google.com/forms/d/e/1FAIpQL.../viewform?usp=pp_url&entry.123456789=test@test.se`
 4. In `js/site.js`, at the top, set:
    - `action` to the first part with `viewform` changed to `formResponse`:
      `https://docs.google.com/forms/d/e/1FAIpQL.../formResponse`
-   - `email` to the first `entry.` number (`entry.123456789`)
-   - `role` to the second (`entry.987654321`)
+   - `email` to the `entry.` number (`entry.123456789`)
 5. Commit, push, and try the form on phired.se. A new row should appear under **Responses** in the Google Form.
 6. In **Responses**, click **Link to Sheets** to get a spreadsheet of all sign-ups.
 

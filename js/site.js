@@ -10,11 +10,11 @@ var EVENT = {
 
 /* ------------------------------------------------------------------
    REGISTRATION
-   Paste the link to the KTH registration form here. Until then the
+   Link to the KTH registration form. If this is set to "", the
    "Register" buttons say "Registration opens soon" and link to the
    reminder sign-up instead.
 ------------------------------------------------------------------- */
-var REGISTRATION_URL = "";
+var REGISTRATION_URL = "https://www.kth.se/form/6b0ea5350dd75dc34e5a14b0";
 
 /* ------------------------------------------------------------------
    WORKSHOPS (calendar on the front page)
@@ -62,15 +62,14 @@ var WORKSHOPS = [
 
 /* ------------------------------------------------------------------
    REMINDER EMAIL SIGN-UP
-   Until "action" is filled in, the form shows "Sign-up isn't open yet"
-   and nothing is sent. See README.md for how to connect a Google Form.
+   Emails go to the Google Form "Phired 2027 email reminder"; read them
+   under Responses in that form. If "action" is set to "", the form
+   shows "Sign-up isn't open yet" and nothing is sent. See README.md.
 ------------------------------------------------------------------- */
 var SIGNUP_FORM = {
-  // e.g. "https://docs.google.com/forms/d/e/1FAIpQLSxxxxxxxx/formResponse"
-  action: "",
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSemr36MoOnQHuLtxrtMapLmSn3XgbvQ7jt60cPj-7m9d3QH0Q/formResponse",
   fields: {
-    email: "entry.0000000001", // the Google Form question for the email address
-    role: "entry.0000000002"   // the Google Form question for "I am a..."
+    email: "entry.571281889" // the Google Form question for the email address
   }
 };
 
@@ -200,7 +199,6 @@ var showCompany = (function () {
 
     var body = new URLSearchParams();
     body.append(SIGNUP_FORM.fields.email, email.value.trim());
-    body.append(SIGNUP_FORM.fields.role, form.querySelector('#role').value);
 
     var button = form.querySelector('button[type="submit"]');
     button.disabled = true;
