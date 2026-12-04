@@ -132,6 +132,7 @@ a { color: var(--signal); }
 /* Sections */
 .section { padding: var(--section) 0; border-top: 1px solid var(--line); }
 .section-intro { color: var(--ink-soft); margin-bottom: 24px; }
+.year-note { color: var(--ink-soft); margin: 0 0 16px; }
 
 .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
 .two-col p { max-width: 62ch; }

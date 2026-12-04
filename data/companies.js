@@ -14,8 +14,116 @@
 */
 window.PHIRED_EXHIBITORS = {};
 
-/* 2027: empty until the first exhibitors confirm. The tab then shows a short "coming soon" note. */
+/* 2027 line-up (alphabetical here; the page sorts sponsors first, then A–Z) */
 window.PHIRED_EXHIBITORS[2027] = [
+  {
+    name: "COMSOL",
+    logo: "images/exhibitors/comsol.svg",
+    type: "Company",
+    areas: ["Simulation and software"],
+    oneLiner: "Multiphysics modelling and simulation software, founded in 1986 by two KTH students.",
+    about: "Development centre in central Stockholm. Teams work on algorithms and applied maths, numerical analysis, high-performance computing, distributed systems, graphics and visualisation, user interfaces and many physics disciplines, in Java, C++ and C#.",
+    links: { linkedin: "https://www.linkedin.com/company/comsol-inc-/" }
+  },
+  {
+    name: "Coherent",
+    logo: "images/exhibitors/coherent.png",
+    type: "Company",
+    areas: ["Physics and electronics", "Telecom and networks"],
+    oneLiner: "Lasers, optics and semiconductor materials for communications, industry and electronics.",
+    about: "",
+    links: { website: "https://www.coherent.com" }
+  },
+  {
+    name: "Ericsson",
+    logo: "images/exhibitors/ericsson.svg",
+    type: "Company",
+    areas: ["Telecom and networks"],
+    oneLiner: "Communications technology and mobile networks.",
+    about: "Cross-disciplinary teams collaborating across borders and continents on technology for people, industries and society.",
+    links: { linkedin: "https://www.linkedin.com/company/ericsson/" }
+  },
+  {
+    name: "EURES Sweden, Arbetsförmedlingen",
+    logo: "images/exhibitors/eures.png",
+    short: "EURES Sweden",
+    type: "Public agency",
+    areas: ["Careers and mobility"],
+    oneLiner: "Free help to find work across the EU/EEA and Switzerland.",
+    about: "Part of the European EURES network for over 30 years, with more than 30 advisers across Sweden. Guidance from job searching to living and working conditions abroad.",
+    links: { linkedin: "https://www.linkedin.com/company/arbetsformedlingen/" }
+  },
+  {
+    name: "Huawei Sweden R&D",
+    logo: "images/exhibitors/huawei.png",
+    short: "Huawei R&D",
+    type: "Company",
+    areas: ["Telecom and networks"],
+    oneLiner: "5G and beyond: standardisation, research and pre-development.",
+    about: "Huawei's first overseas R&D office, opened in 2000. More than 200 R&D engineers in Stockholm, Gothenburg and Lund.",
+    links: { linkedin: "https://www.linkedin.com/company/huawei-sweden-r-d/" }
+  },
+  {
+    name: "KTH Innovation",
+    logo: "images/exhibitors/kth-innovation.png",
+    type: "KTH",
+    areas: ["Innovation and start-ups", "Funding and grants"],
+    oneLiner: "Helps researchers turn their research into start-ups, industry collaboration or societal impact.",
+    about: "Tailored coaching, funding opportunities and access to KTH's innovation ecosystem, without compromising on academic excellence.",
+    links: { linkedin: "https://www.linkedin.com/company/kth-innovation/" }
+  },
+  {
+    name: "KTH Relocation and EURAXESS",
+    logo: "images/exhibitors/euraxess.png",
+    short: "KTH Relocation",
+    type: "KTH",
+    areas: ["Careers and mobility"],
+    oneLiner: "Moving to, or within, Europe as a researcher.",
+    about: "Part of EURAXESS, the European Commission's network for researcher mobility, career development, researchers' rights and vacancies. Also informs about Unite!, an alliance of nine European technical universities.",
+    links: { linkedin: "https://www.linkedin.com/company/euraxess-sweden/" }
+  },
+  {
+    name: "RISE",
+    logo: "images/exhibitors/rise.svg",
+    type: "Research institute",
+    areas: ["Applied research"],
+    oneLiner: "Research Institutes of Sweden: applied research with industry and the public sector.",
+    links: { linkedin: "https://www.linkedin.com/company/rise-research-institutes-of-sweden/" }
+  },
+  {
+    name: "Scania",
+    logo: "images/exhibitors/scania.png",
+    type: "Company",
+    areas: ["Industry and manufacturing"],
+    oneLiner: "Trucks, buses and engines, and services for more sustainable transport.",
+    about: "",
+    links: { website: "https://www.scania.com" }
+  },
+  {
+    name: "SEI",
+    logo: "images/exhibitors/sei.png",
+    type: "Research institute",
+    areas: ["Climate and environment"],
+    oneLiner: "Stockholm Environment Institute: international non-profit research on climate, environment and sustainable development.",
+    about: "Headquarters in Stockholm, with 150 staff from 35 countries, and centres in Asia, Africa, Europe and the Americas. Success is measured by real-world outcomes for sustainability and social equity.",
+    links: { linkedin: "https://www.linkedin.com/company/stockholm-environment-institute/" }
+  },
+  {
+    name: "Vattenfall",
+    logo: "images/exhibitors/vattenfall.png",
+    type: "Company",
+    areas: ["Energy and nuclear"],
+    oneLiner: "Energy company producing and selling electricity and heat.",
+    links: { linkedin: "https://www.linkedin.com/company/vattenfall/" }
+  },
+  {
+    name: "Swedish Research Council",
+    logo: "images/exhibitors/swedish-research-council.png",
+    type: "Funder",
+    areas: ["Funding and grants"],
+    oneLiner: "Vetenskapsrådet: Sweden's largest government funder of research.",
+    links: { linkedin: "https://www.linkedin.com/company/swedish-research-council/" }
+  }
 ];
 
 /* 2026 line-up */

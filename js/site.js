@@ -231,6 +231,7 @@ var showCompany = (function () {
   var controls = document.getElementById('dir-controls');
   var empty = document.getElementById('year-empty');
   var noResults = document.getElementById('no-results');
+  var note = document.getElementById('year-note'); // "confirmed so far", shown on the current year's tab
   var year = /2026/.test(location.hash) ? 2026 : 2027;
   var companies = [];
   var active = null;
@@ -242,6 +243,7 @@ var showCompany = (function () {
     search.value = '';
     tabs.forEach(function (t) { t.setAttribute('aria-selected', String(+t.getAttribute('data-year') === y)); });
     empty.hidden = companies.length > 0;
+    if (note) note.hidden = y !== 2027 || companies.length === 0;
     controls.hidden = companies.length === 0;
 
     var areas = [];
@@ -375,12 +377,15 @@ function slug(s) {
 })();
 
 /* ------------------------------------------------------------------
-   2026 EXHIBITOR WALL with pop-up descriptions (index.html)
+   EXHIBITOR WALL with pop-up descriptions (index.html)
+   WALL_YEAR picks which year's exhibitors the front page shows. If you
+   change it, also change the heading and link above the wall in index.html.
 ------------------------------------------------------------------- */
+var WALL_YEAR = 2027;
 (function wall() {
   var box = document.getElementById('exhibitor-wall');
   if (!box) return;
-  var all = sortCompanies(exhibitors(2026));
+  var all = sortCompanies(exhibitors(WALL_YEAR));
 
   function face(o) {
     return o.logo
@@ -402,8 +407,12 @@ function slug(s) {
     }
   });
   var tickers = rows.map(function (row, r) {
-    var once = row.map(function (i) { return tile(all[i], i, false); }).join('');
-    var copy = row.map(function (i) { return tile(all[i], i, true); }).join('');
+    // A short row is repeated until it is wider than a wide screen, so the loop has no gap.
+    // Repeats are copies: only the first time each company appears is a real, focusable button.
+    var unit = row.slice();
+    while (row.length && unit.length < 12) unit = unit.concat(row);
+    var once = unit.map(function (i, k) { return tile(all[i], i, k >= row.length); }).join('');
+    var copy = unit.map(function (i) { return tile(all[i], i, true); }).join('');
     return '<div class="ticker' + (r ? ' ticker-rev' : '') + '"><ul class="ticker-track" aria-label="' + (r ? 'More exhibitors' : 'Exhibitors') + '">' + once + copy + '</ul></div>';
   }).join('');
   box.innerHTML = (sponsors.length ? '<ul class="wall-sponsors" aria-label="Sponsors">' + sponsors.join('') + '</ul>' : '') + tickers;
