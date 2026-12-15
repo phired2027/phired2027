@@ -828,7 +828,7 @@ a.ws-btn-fair:hover { background: #f99a52; }
 .footer-crew { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
 .footer-crew .footer-head { margin-bottom: 6px; }
 .footer-crew-intro { margin: 0 0 24px; font-size: 1.05rem; }
-.footer-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.footer-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 880px; }
 .footer-team li {
   position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #e7efe9;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -867,6 +867,13 @@ a.ws-btn-fair:hover { background: #f99a52; }
 .footer-bottom b { color: var(--ink); }
 .footer-bottom span::before { content: "·"; margin: 0 8px; color: #c4bdb1; }
 
+/* Wide screens: the whole committee in one row, so the photos stay small */
+@media (min-width: 1440px) {
+  .footer-team { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; max-width: none; }
+  .footer-team li { border-radius: 14px; }
+  .tm-photo { font-size: 1.7rem; }
+  .tm-name { left: 7px; bottom: 7px; max-width: calc(100% - 14px); padding: 4px 7px 5px; border-radius: 8px; font-size: 0.8rem; }
+}
 @media (max-width: 900px) {
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .footer-about { grid-column: 1 / -1; }
